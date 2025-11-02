@@ -1,0 +1,321 @@
+<style>
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*==BASIC-SETUP==*/
+
+body {
+  font-family:var(--typeBasePrimary), var(--typeBaseFallback);
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+}
+
+.contact-area {
+  padding: 40px 0px;
+}
+
+.contact-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contact-title h2 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  color: #1C1C1C;
+  letter-spacing: -1.44px;
+}
+
+.contact-title p {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-size: 16px;
+  color: #4B5563;
+  margin-top: 15px;
+}
+
+
+
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 60% auto;
+  align-items: center;
+  background-color: #fff;
+}
+.contact-image img {
+  width:100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.contactform {
+  background-color: #fff;
+  padding: 30px;
+  margin-left: -60px;
+  border-radius: 10px;
+  z-index: 2;
+  position: relative;
+  border: 1px solid #E5E7EB;
+}
+
+.contactform form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row input,.form-row
+textarea {
+  flex: 1;
+  padding: 18px 16px;
+  border: 1px solid #1D1D1D;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  color: #000;
+}
+
+.form-row input::placeholder {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-size: 14px;
+  color: #3B3B3B;
+  opacity: 1;
+}
+
+.form-row textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-row textarea::placeholder {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-size: 14px;
+  color: #3B3B3B;
+  opacity: 1;
+}
+
+.full-width {
+  flex-direction: column;
+}
+
+.submit-button {
+  font-family: "DM Sans";
+  padding: 12px 20px;
+  background-color: #eb2c80;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  border-radius: 0px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+  background-color: #d01d6d;
+}
+
+
+
+
+
+/* responsive-design */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+
+  .contact-wrap {
+    grid-template-columns: 55% auto;
+  }
+
+} 
+
+
+
+/*FOR-TABLATE-START*/
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+  .contact-wrap {
+    grid-template-columns: 100%;
+    row-gap: 30px;
+  }
+
+  .contactform {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+}
+
+
+
+/*FOR-MOBIL-START*/
+@media screen and (max-width: 767px) {
+
+  .contact-title h2 {
+    font-size: 30px;
+  }
+
+  .contact-wrap {
+    grid-template-columns: 100%;
+    row-gap: 30px;
+  }
+
+  .contactform {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .submit-inner {
+    text-align: center;
+  }
+  
+  
+}
+
+</style>
+
+
+<div class="page-width">
+  <div class="contact-area">
+    <div class="contact-main">
+        <div class="contact-title">
+            <h2>{{ section.settings.title }}</h2>
+           {{ section.settings.content }}
+        </div>
+        <div class="contact-wrap">
+           {% if section.settings.left_image %}
+            <div class="contact-image">
+                <img src="{{ section.settings.left_image | img_url: 'master' }}" alt="Contact Visual">
+            </div>
+          {% endif %}
+            <div class="contactform">
+                {% form 'contact', id: 'contactpage-contact-form' %}
+                 
+
+                  <input type="hidden" name="submitted_from" value="contactpage">
+                  
+                    <div class="form-row">
+                        <input type="text" required placeholder="First Name" name="contact[first_name]">
+                        <input type="text" placeholder="Last Name" name="contact[last_name]">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" placeholder="(123) 456 - 7890 (optional)" name="contact[phone]">
+                        <input required type="email" placeholder="example@youremail.com" name="contact[email]">
+                    </div>
+                    <div class="form-row full-width">
+                        <textarea required placeholder="Type your message here..." name="contact[body]"></textarea>
+                    </div>
+                    <div class="submit-inner">
+                        <button type="submit" class="submit-button" id="contact-button">Send message →</button>
+                    </div>
+              
+             
+                  <p class="form-message success" id="contact-message" style="display:none;">Thank you! Your message has been sent successfully.</p>
+               
+
+              
+                {% endform %}
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+
+{% schema %}
+{
+  "name": "Custom Contact Form",
+  "tag": "section",
+  "class": "contact-section-wrapper",
+  "settings": [
+     {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default":"Ready to Create Something Powerful?"
+    },
+     {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+       "default": "<p>Let’s bring your story to life with high-quality, engaging content that connects and converts.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Side Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "RPS Contact Section", 
+      "category": "Custom"      
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const homepageForm = document.getElementById("homepage-contact-form");
+    const contactpageForm = document.getElementById("contactpage-contact-form");
+
+    if (homepageForm) {
+      homepageForm.addEventListener("submit", function () {
+        sessionStorage.setItem("submitted_from", "homepage");
+      });
+    }
+
+    if (contactpageForm) {
+      contactpageForm.addEventListener("submit", function () {
+        sessionStorage.setItem("submitted_from", "contactpage");
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const contactPosted = params.get("contact_posted");
+    const submittedFrom = sessionStorage.getItem("submitted_from");
+
+    if (contactPosted === "true") {
+      if (submittedFrom === "homepage") {
+        const msg = document.getElementById("newsletter-message");
+        if (msg) msg.style.display = "block";
+      }
+
+      if (submittedFrom === "contactpage") {
+        const msg = document.getElementById("contact-message");
+        if (msg) msg.style.display = "block";
+      }
+
+      // Clear the stored value after use
+      sessionStorage.removeItem("submitted_from");
+    }
+  });
+</script>
+
